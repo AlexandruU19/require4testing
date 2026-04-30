@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Testläufe verwalten</title>
+</h:head>
+<h:body>
+    <h1>Testläufe verwalten</h1>
+
+    <h:link outcome="/index.xhtml" value="Zur Startseite" />
+    <br/><br/>
+
+    <h:form>
+        <h:panelGrid columns="2" cellpadding="5">
+            <h:outputLabel for="name" value="Name:" />
+            <h:inputText id="name" value="#{testRunBean.testRun.name}" required="true" />
+
+            <h:outputLabel for="description" value="Beschreibung:" />
+            <h:inputTextarea id="description" value="#{testRunBean.testRun.description}" rows="4" cols="30" />
+
+            <h:outputLabel for="plannedDate" value="Geplantes Datum (YYYY-MM-DD):" />
+            <h:inputText id="plannedDate" value="#{testRunBean.plannedDateInput}" required="true" />
+        </h:panelGrid>
+
+        <br/>
+        <h:commandButton value="Speichern" action="#{testRunBean.save}" />
+    </h:form>
+
+    <br/><hr/><br/>
+
+    <h2>Vorhandene Testläufe</h2>
+
+    <h:dataTable value="#{testRunBean.testRuns}" var="run" border="1" cellpadding="5">
+        <h:column>
+            <f:facet name="header">ID</f:facet>
+            #{run.id}
+        </h:column>
+
+        <h:column>
+            <f:facet name="header">Name</f:facet>
+            #{run.name}
+        </h:column>
+
+        <h:column>
+            <f:facet name="header">Beschreibung</f:facet>
+            #{run.description}
+        </h:column>
+
+        <h:column>
+            <f:facet name="header">Geplantes Datum</f:facet>
+            #{run.plannedDate}
+        </h:column>
+    </h:dataTable>
+</h:body>
+</html>

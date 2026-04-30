@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Tester verwalten</title>
+</h:head>
+<h:body>
+    <h1>Tester verwalten</h1>
+
+    <h:link outcome="/index.xhtml" value="Zur Startseite" />
+    <br/><br/>
+
+    <h:form>
+        <h:panelGrid columns="2" cellpadding="5">
+            <h:outputLabel for="name" value="Name:" />
+            <h:inputText id="name" value="#{testerBean.tester.name}" required="true" />
+
+            <h:outputLabel for="email" value="E-Mail:" />
+            <h:inputText id="email" value="#{testerBean.tester.email}" required="true" />
+        </h:panelGrid>
+
+        <br/>
+        <h:commandButton value="Speichern" action="#{testerBean.save}" />
+    </h:form>
+
+    <br/><hr/><br/>
+
+    <h2>Vorhandene Tester</h2>
+
+    <h:dataTable value="#{testerBean.testers}" var="tester" border="1" cellpadding="5">
+        <h:column>
+            <f:facet name="header">ID</f:facet>
+            #{tester.id}
+        </h:column>
+
+        <h:column>
+            <f:facet name="header">Name</f:facet>
+            #{tester.name}
+        </h:column>
+
+        <h:column>
+            <f:facet name="header">E-Mail</f:facet>
+            #{tester.email}
+        </h:column>
+    </h:dataTable>
+</h:body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Testzuweisungen verwalten</title>
+</h:head>
+<h:body>
+    <h1>Testzuweisungen verwalten</h1>
+
+    <h:link outcome="/index.xhtml" value="Zur Startseite" />
+    <br/><br/>
+
+    <h:form>
+        <h:panelGrid columns="2" cellpadding="5">
+            <h:outputLabel for="testCase" value="Testfall:" />
+            <h:selectOneMenu id="testCase" value="#{assignmentBean.selectedTestCaseId}" required="true">
+                <f:selectItem itemLabel="Bitte auswählen" itemValue="#{null}" noSelectionOption="true" />
+                <f:selectItems value="#{assignmentBean.testCases}" var="tc"
+                               itemValue="#{tc.id}" itemLabel="#{tc.title}" />
+            </h:selectOneMenu>
+
+            <h:outputLabel for="testRun" value="Testlauf:" />
+            <h:selectOneMenu id="testRun" value="#{assignmentBean.selectedTestRunId}" required="true">
+                <f:selectItem itemLabel="Bitte auswählen" itemValue="#{null}" noSelectionOption="true" />
+                <f:selectItems value="#{assignmentBean.testRuns}" var="run"
+                               itemValue="#{run.id}" itemLabel="#{run.name}" />
+            </h:selectOneMenu>
+
+            <h:outputLabel for="tester" value="Tester:" />
+            <h:selectOneMenu id="tester" value="#{assignmentBean.selectedTesterId}" required="true">
+                <f:selectItem itemLabel="Bitte auswählen" itemValue="#{null}" noSelectionOption="true" />
+                <f:selectItems value="#{assignmentBean.testers}" var="tester"
+                               itemValue="#{tester.id}" itemLabel="#{tester.name}" />
+            </h:selectOneMenu>
+
+            <h:outputLabel for="result" value="Ergebnis:" />
+            <h:selectOneMenu id="result" value="#{assignmentBean.testAssignment.result}" required="true">
+                <f:selectItem itemLabel="Bitte auswählen" itemValue="#{null}" noSelectionOption="true" />
+                <f:selectItems value="#{assignmentBean.resultStatuses}" var="status"
+                               itemValue="#{status}" itemLabel="#{status}" />
+            </h:selectOneMenu>
+
+            <h:outputLabel for="comment" value="Kommentar:" />
+            <h:inputTextarea id="comment" value="#{assignmentBean.testAssignment.comment}" rows="4" cols="30" />
+        </h:panelGrid>
+
+        <br/>
+        <h:commandButton value="Speichern" action="#{assignmentBean.save}" />
+    </h:form>
+
+    <br/><hr/><br/>
+
+    <h2>Vorhandene Testzuweisungen</h2>
+
+    <h:dataTable value="#{assignmentBean.testAssignments}" var="assignment" border="1" cellpadding="5">
+        <h:column>
+            <f:facet name="header">ID</f:facet>
+            #{assignment.id}
+        </h:column>
+
+        <h:column>
+            <f:facet name="header">Testfall</f:facet>
+            #{assignment.testCase.title}
+        </h:column>
+
+        <h:column>
+            <f:facet name="header">Testlauf</f:facet>
+            #{assignment.testRun.name}
+        </h:column>
+
+        <h:column>
+            <f:facet name="header">Tester</f:facet>
+            #{assignment.tester.name}
+        </h:column>
+
+        <h:column>
+            <f:facet name="header">Ergebnis</f:facet>
+            #{assignment.result}
+        </h:column>
+
+        <h:column>
+            <f:facet name="header">Kommentar</f:facet>
+            #{assignment.comment}
+        </h:column>
+    </h:dataTable>
+</h:body>
+</html>

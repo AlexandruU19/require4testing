@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Testfälle verwalten</title>
+</h:head>
+<h:body>
+    <h1>Testfälle verwalten</h1>
+
+    <h:link outcome="/index.xhtml" value="Zur Startseite" />
+    <br/><br/>
+
+    <h:form>
+        <h:panelGrid columns="2" cellpadding="5">
+            <h:outputLabel for="title" value="Titel:" />
+            <h:inputText id="title" value="#{testCaseBean.testCase.title}" required="true" />
+
+            <h:outputLabel for="description" value="Beschreibung:" />
+            <h:inputTextarea id="description" value="#{testCaseBean.testCase.description}" rows="4" cols="30" />
+
+            <h:outputLabel for="expectedResult" value="Erwartetes Ergebnis:" />
+            <h:inputTextarea id="expectedResult" value="#{testCaseBean.testCase.expectedResult}" rows="3" cols="30" />
+
+            <h:outputLabel for="requirement" value="Anforderung:" />
+            <h:selectOneMenu id="requirement" value="#{testCaseBean.selectedRequirementId}" required="true">
+                <f:selectItem itemLabel="Bitte auswählen" itemValue="#{null}" noSelectionOption="true" />
+                <f:selectItems value="#{testCaseBean.requirements}"
+                               var="req"
+                               itemValue="#{req.id}"
+                               itemLabel="#{req.title}" />
+            </h:selectOneMenu>
+        </h:panelGrid>
+
+        <br/>
+        <h:commandButton value="Speichern" action="#{testCaseBean.save}" />
+    </h:form>
+
+    <br/><hr/><br/>
+
+    <h2>Vorhandene Testfälle</h2>
+
+    <h:dataTable value="#{testCaseBean.testCases}" var="tc" border="1" cellpadding="5">
+        <h:column>
+            <f:facet name="header">ID</f:facet>
+            #{tc.id}
+        </h:column>
+
+        <h:column>
+            <f:facet name="header">Titel</f:facet>
+            #{tc.title}
+        </h:column>
+
+        <h:column>
+            <f:facet name="header">Beschreibung</f:facet>
+            #{tc.description}
+        </h:column>
+
+        <h:column>
+            <f:facet name="header">Erwartetes Ergebnis</f:facet>
+            #{tc.expectedResult}
+        </h:column>
+
+        <h:column>
+            <f:facet name="header">Anforderung</f:facet>
+            #{tc.requirement.title}
+        </h:column>
+    </h:dataTable>
+</h:body>
+</html>

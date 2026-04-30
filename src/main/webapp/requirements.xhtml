@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Anforderungen verwalten</title>
+</h:head>
+<h:body>
+    <h1>Anforderungen verwalten</h1>
+
+    <h:link outcome="/index.xhtml" value="Zur Startseite" />
+    <br/><br/>
+
+    <h:form>
+        <h:panelGrid columns="2" cellpadding="5">
+            <h:outputLabel for="title" value="Titel:" />
+            <h:inputText id="title" value="#{requirementBean.requirement.title}" required="true" />
+
+            <h:outputLabel for="description" value="Beschreibung:" />
+            <h:inputTextarea id="description" value="#{requirementBean.requirement.description}" rows="4" cols="30" />
+
+            <h:outputLabel for="priority" value="Priorität:" />
+            <h:inputText id="priority" value="#{requirementBean.requirement.priority}" required="true" />
+        </h:panelGrid>
+
+        <br/>
+        <h:commandButton value="Speichern" action="#{requirementBean.save}" />
+    </h:form>
+
+    <br/><hr/><br/>
+
+    <h2>Vorhandene Anforderungen</h2>
+
+    <h:dataTable value="#{requirementBean.requirements}" var="req" border="1" cellpadding="5">
+        <h:column>
+            <f:facet name="header">ID</f:facet>
+            #{req.id}
+        </h:column>
+
+        <h:column>
+            <f:facet name="header">Titel</f:facet>
+            #{req.title}
+        </h:column>
+
+        <h:column>
+            <f:facet name="header">Beschreibung</f:facet>
+            #{req.description}
+        </h:column>
+
+        <h:column>
+            <f:facet name="header">Priorität</f:facet>
+            #{req.priority}
+        </h:column>
+    </h:dataTable>
+</h:body>
+</html>
